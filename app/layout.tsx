@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import Navbar from "@/components/Navbar/Navbar";
+import NewsletterSection from "@/components/NewsletterSection/NewsletterSection";
+import Footer from "@/components/Footer/Footer";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -27,7 +31,17 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="relative min-h-screen w-full overflow-x-hidden bg-transparent text-black dark:text-white">
+          {/* Animated background */}
+          <div className="fixed top-0 left-0 w-full h-full -z-10 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 animate-backgroundWave" />
+
+          <Navbar />
+
+          <main className="relative z-10">{children}</main>
+
+          <NewsletterSection />
+          <Footer />
+        </div>
       </body>
     </html>
   );

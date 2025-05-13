@@ -3,7 +3,7 @@ import Image from "next/image";
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
-const typingSpeed = 10;
+const typingSpeed = 15;
 const HeroSection = () => {
   const fullText = ["Kalamos Technologies", "Where your web experience begins"];
   const [currentLines, setCurrentLines] = useState(['', '']);
