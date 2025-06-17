@@ -16,13 +16,13 @@ const NewsletterSection = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
       viewport={{ once: true, amount: 0.3 }}
-      className="py-24 px-6 sm:px-10 md:px-20 text-center"
+      className="py-24 px-6 sm:px-10 md:px-20 text-center text-white"
     >
       <div className="max-w-3xl mx-auto space-y-6">
         <h2 className="text-3xl md:text-4xl font-bold leading-tight">
           🎬 Something Epic Is Coming
         </h2>
-        <p className="text-lg md:text-xl text-gray-300">
+        <p className="text-lg md:text-xl text-stone-50">
           We&apos;re building a brand new platform for movie and TV lovers — a smarter way to discover, track, and talk about what you watch. Want early access?
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -31,7 +31,7 @@ const NewsletterSection = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email"
-            className="px-4 py-3 rounded-md w-full sm:w-auto text-black dark:text-white dark:bg-gray-700 border border-gray-400 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-3 rounded-md w-full sm:w-auto text-white dark:bg-gray-700 border border-gray-400 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
           <button
             onClick={handleSubscribe}
