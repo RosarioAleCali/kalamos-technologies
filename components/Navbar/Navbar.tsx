@@ -28,12 +28,14 @@ const Navbar = () => {
     >
       <div className="flex items-center justify-between sm:justify-center">
         <Link href="/" className="flex items-center sm:mr-6">
-        <Image
-          src="/images/company-logo.svg"
-          alt="Company Logo"
-          width={40}
-          height={40}
-        />
+          <Image
+            src="/images/company-logo.svg"
+            alt="Company Logo"
+            width={40}
+            height={40}
+            style={{ height: 'auto' }}
+            priority
+          />
         </Link>
 
         {/* Desktop Menu */}

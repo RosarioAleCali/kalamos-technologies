@@ -1,7 +1,39 @@
+'use client'
+
+import { useState } from 'react';
+import { useForm, SubmitHandler } from 'react-hook-form';
 import Link from 'next/link';
+import { ToastContainer, toast } from 'react-toastify';
+import FormData from '@/types/FormData';
 
 export default function Footer() {
+  const { register, handleSubmit, formState: { errors } } = useForm<FormData>();
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
   const links = ['consulting', 'websites', 'about'];
+
+  const onSubmit: SubmitHandler<FormData> = async (data) => {
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      
+      if (response.ok) {
+        toast.success('E-mail sent!');
+      } else {
+        toast.error('Ops, something went wrong!');
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error('Ops, something went wrong!');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <footer className="w-full bg-gray-900 text-gray-200 py-10">
@@ -38,24 +70,31 @@ export default function Footer() {
             {/* Column 3 - Contact Form */}
             <div className="space-y-4">
               <h2 className="text-lg font-medium mb-2">Get in Touch</h2>
-              <form className="flex flex-col gap-3 text-sm w-80">
+              <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3 text-sm w-80">
                 <input
                   type="text"
                   placeholder="Name"
+                  {...register('name', { required: 'Name is required' })}
                   className="px-3 py-2 bg-gray-800 border border-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-primary-brand"
                 />
+                {errors.name && <p className="text-red-600 text-sm">{errors.name.message}</p>}
                 <input
                   type="email"
                   placeholder="Email"
+                  {...register('email', { required: 'Email is required', pattern: { value: /^\S+@\S+$/i, message: 'Invalid email address' } })}
                   className="px-3 py-2 bg-gray-800 border border-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-primary-brand"
                 />
+                {errors.email && <p className="text-red-600 text-sm">{errors.email.message}</p>}
                 <textarea
                   placeholder="Message"
                   rows={3}
+                  {...register('message', { required: 'Message is required' })}
                   className="px-3 py-2 bg-gray-800 border border-gray-700 rounded resize-none focus:outline-none focus:ring-2 focus:ring-primary-brand"
                 />
+                {errors.message && <p className="text-red-600 text-sm">{errors.message.message}</p>}
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="self-end bg-primary-brand text-white px-4 py-2 rounded hover:opacity-90 transition"
                 >
                   Send
@@ -71,6 +110,7 @@ export default function Footer() {
           &copy; {new Date().getFullYear()} Kalamos Technologies Inc. All rights reserved.
         </p>
       </div>
+      <ToastContainer />
     </footer>
   );
 }

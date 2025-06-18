@@ -45,6 +45,7 @@ export default function InfoSection({
                 alt="info image"
                 fill
                 className="object-cover"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
             )}
           </div>
@@ -67,6 +68,7 @@ export default function InfoSection({
                   alt="image 1"
                   fill
                   className="object-cover"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
               </div>
               <div className="absolute bottom-0 right-0 w-4/5 h-4/5 rounded-lg overflow-hidden shadow-xl transform rotate-[6deg] z-0">
@@ -75,6 +77,7 @@ export default function InfoSection({
                   alt="image 2"
                   fill
                   className="object-cover"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
               </div>
             </>

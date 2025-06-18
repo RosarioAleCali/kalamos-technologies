@@ -40,7 +40,6 @@ const HeroSection = () => {
           transition={{ duration: 1 }}
           className="w-48 h-48 rounded-full flex-shrink-0 content-center"
         >
-          {/* TODO: Change Logo */}
           <Image
             src="/images/company-logo.svg"
             alt="Kalamos Technologies logo"
