@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import Link from 'next/link';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import FormData from '@/types/FormData';
 
 export default function Footer() {
-  const { register, handleSubmit, formState: { errors } } = useForm<FormData>();
+  const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>();
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   const links = ['consulting', 'websites', 'about'];
@@ -24,6 +24,7 @@ export default function Footer() {
       
       if (response.ok) {
         toast.success('E-mail sent!');
+        reset();
       } else {
         toast.error('Ops, something went wrong!');
       }
@@ -110,7 +111,6 @@ export default function Footer() {
           &copy; {new Date().getFullYear()} Kalamos Technologies Inc. All rights reserved.
         </p>
       </div>
-      <ToastContainer />
     </footer>
   );
 }

@@ -6,6 +6,8 @@ import Navbar from "@/components/Navbar/Navbar";
 import NewsletterSection from "@/components/NewsletterSection/NewsletterSection";
 import Footer from "@/components/Footer/Footer";
 
+import { ToastContainer } from 'react-toastify';
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -42,6 +44,7 @@ export default function RootLayout({
           <NewsletterSection />
           <Footer />
         </div>
+        <ToastContainer />
       </body>
     </html>
   );
