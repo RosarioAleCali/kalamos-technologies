@@ -107,9 +107,13 @@ export default function Footer() {
 
         <hr className="border-t border-gray-700 w-full mt-8" />
 
-        <p className="text-xs text-gray-500 mt-4">
-          &copy; {new Date().getFullYear()} Kalamos Technologies Inc. All rights reserved.
-        </p>
+        <div className="flex flex-col md:flex-row justify-between items-center w-full text-xs text-gray-500 mt-4 gap-2">
+          <p>&copy; {new Date().getFullYear()} Kalamos Technologies Inc. All rights reserved.</p>
+          <div className="flex gap-4">
+            <Link href="/privacy-policy" className="hover:underline hover:text-primary-brand transition">Privacy Policy</Link>
+            <Link href="/terms" className="hover:underline hover:text-primary-brand transition">Terms & Conditions</Link>
+          </div>
+        </div>
       </div>
     </footer>
   );
