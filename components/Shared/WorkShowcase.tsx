@@ -28,7 +28,7 @@ function AnimatedWorkCard({ item, index }: { item: WorkItem; index: number }) {
       transition={{ delay: index * 0.2 }}
     >
       <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{item.title}</h3>
-      <p className="text-gray-600 dark:text-gray-400 mt-2">{item.description}</p>
+      <p className="text-gray-600 dark:text-white mt-2">{item.description}</p>
       {item.tags && (
         <div className="flex flex-wrap gap-2 mt-3">
           {item.tags.map((tag, tagIdx) => (
