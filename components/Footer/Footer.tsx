@@ -109,7 +109,7 @@ export default function Footer() {
                   disabled={isSubmitting}
                   className="self-end bg-primary-brand text-white px-4 py-2 rounded hover:opacity-90 transition"
                 >
-                  Send
+                  {isSubmitting ? 'Sending...' : 'Send'}
                 </button>
               </form>
             </div>
