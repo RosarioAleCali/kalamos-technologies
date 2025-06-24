@@ -122,7 +122,7 @@ export default function Footer() {
           <p>&copy; {new Date().getFullYear()} Kalamos Technologies Inc. All rights reserved.</p>
           <div className="flex gap-4">
             <Link href="/privacy-policy" className="hover:underline hover:text-primary-brand transition">Privacy Policy</Link>
-            <Link href="/terms" className="hover:underline hover:text-primary-brand transition">Terms & Conditions</Link>
+            <Link href="/terms-and-conditions" className="hover:underline hover:text-primary-brand transition">Terms & Conditions</Link>
           </div>
         </div>
       </div>
