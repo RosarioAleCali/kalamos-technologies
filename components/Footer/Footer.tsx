@@ -5,8 +5,12 @@ import { useForm, SubmitHandler } from 'react-hook-form';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
 import FormData from '@/types/FormData';
+import { useRecaptchaV3 } from '@/hooks/useRecaptchaV3';
 
 export default function Footer() {
+  const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!;
+
+  const { verifyRecaptcha } = useRecaptchaV3(SITE_KEY);
   const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>();
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -16,6 +20,13 @@ export default function Footer() {
     setIsSubmitting(true);
     
     try {
+      const { success, score, error } = await verifyRecaptcha('contact_form_submit');
+
+      if (!success || score < 0.5) {
+        toast.error(`Bot detection failed: ${error ?? 'Low score'}`);
+        return;
+      }
+
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

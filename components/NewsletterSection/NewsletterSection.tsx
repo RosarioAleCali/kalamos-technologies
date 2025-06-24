@@ -4,12 +4,16 @@ import { useState } from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import { motion } from 'framer-motion';
 import { toast } from 'react-toastify';
+import { useRecaptchaV3 } from '@/hooks/useRecaptchaV3';
 
 interface FormData {
   email: string;
 }
 
 const NewsletterSection = () => {
+  const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!;
+
+  const { verifyRecaptcha } = useRecaptchaV3(SITE_KEY);
   const { register, handleSubmit, formState: { errors }, reset } = useForm<FormData>();
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -17,6 +21,13 @@ const NewsletterSection = () => {
     setIsSubmitting(true);
 
     try {
+      const { success, score, error } = await verifyRecaptcha('newsletter_submit');
+
+      if (!success || score < 0.5) {
+        toast.error(`Bot detection failed: ${error ?? 'Low score'}`);
+        return;
+      }
+
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
