@@ -32,7 +32,7 @@ const Navbar = () => {
             src="/images/company-logo.svg"
             alt="Company Logo"
             width={40}
-            height={40}
+            height={21}
             style={{ height: 'auto' }}
             priority
           />

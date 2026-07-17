@@ -3,6 +3,8 @@ import Script from 'next/script';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import { Analytics } from "@vercel/analytics/next";
+
 import Navbar from "@/components/Navbar/Navbar";
 import NewsletterSection from "@/components/NewsletterSection/NewsletterSection";
 import Footer from "@/components/Footer/Footer";
@@ -122,6 +124,7 @@ export default function RootLayout({
           <Footer />
         </div>
         <ToastContainer />
+        <Analytics />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 'use client';
 import Image from "next/image";
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 
 const typingSpeed = 15;
@@ -32,7 +32,7 @@ const HeroSection = () => {
   });
 
   return (
-    <section className="flex items-center justify-center h-[45vh]">
+    <section className="flex items-center justify-center min-h-[45vh] pt-24 md:pt-0">
       <div className="flex flex-col md:flex-row items-center md:items-center gap-8 w-full max-w-6xl px-4 justify-center text-center md:text-left">
         <motion.div
           initial={{ opacity: 0, scale: 0 }}
@@ -44,7 +44,8 @@ const HeroSection = () => {
             src="/images/company-logo.svg"
             alt="Kalamos Technologies logo"
             width={180}
-            height={38}
+            height={93}
+            style={{ height: 'auto' }}
             priority
           />
         </motion.div>

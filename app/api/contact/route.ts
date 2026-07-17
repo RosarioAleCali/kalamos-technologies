@@ -1,12 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { verifyRecaptchaToken } from '@/lib/verifyRecaptcha';
 
 export async function POST(req: NextRequest) {
-  const { name, email, message } = await req.json();
+  const { name, email, message, recaptchaToken } = await req.json();
 
   // Validate form data
   if (!name || !email || !message) {
     return NextResponse.json({ error: 'All fields are required' }, { status: 400 });
+  }
+
+  const recaptcha = await verifyRecaptchaToken(recaptchaToken, 'contact_form_submit');
+  if (!recaptcha.success) {
+    return NextResponse.json({ error: recaptcha.error }, { status: 403 });
   }
 
   try {

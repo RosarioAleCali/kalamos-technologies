@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { verifyRecaptchaToken } from '@/lib/verifyRecaptcha';
 
 export async function POST(req: NextRequest) {
-  const { email } = await req.json();
+  const { email, recaptchaToken } = await req.json();
 
   if (!email) {
     return NextResponse.json({ error: 'Email is required' }, { status: 400 });
+  }
+
+  const recaptcha = await verifyRecaptchaToken(recaptchaToken, 'newsletter_submit');
+  if (!recaptcha.success) {
+    return NextResponse.json({ error: recaptcha.error }, { status: 403 });
   }
 
   try {

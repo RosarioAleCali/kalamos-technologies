@@ -1,8 +1,7 @@
 "use client"
 
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { useInView } from 'react-intersection-observer';
-import { useEffect, useState } from 'react';
 
 interface WorkItem {
   title: string;
@@ -13,18 +12,13 @@ interface WorkItem {
 
 function AnimatedWorkCard({ item, index }: { item: WorkItem; index: number }) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const [hasBeenVisible, setHasBeenVisible] = useState(false);
-
-  useEffect(() => {
-    if (inView) setHasBeenVisible(true);
-  }, [inView]);
 
   return (
     <motion.div
       ref={ref}
       className="p-6 border rounded-2xl shadow-sm bg-white dark:bg-gray-800"
       initial={{ opacity: 0, y: 10 }}
-      animate={hasBeenVisible ? { opacity: 1, y: 0 } : {}}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: index * 0.2 }}
     >
       <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{item.title}</h3>
