@@ -20,7 +20,17 @@ export async function POST(req: NextRequest) {
       body: new URLSearchParams({ email }),
     });
 
-    const data = await scriptResponse.json();
+    const text = await scriptResponse.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      console.error(
+        `Newsletter endpoint returned non-JSON (HTTP ${scriptResponse.status}, final URL ${scriptResponse.url}): ${text.slice(0, 300)}`
+      );
+      return NextResponse.json({ error: 'Newsletter service is unavailable.' }, { status: 502 });
+    }
+
     return NextResponse.json({ message: data.message }, { status: data.status });
   } catch (err) {
     console.error(err);
