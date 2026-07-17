@@ -40,6 +40,7 @@ const NewsletterSection = () => {
         reset();
       } else if (res.status === 409) {
         toast.warning(resData.message);
+        reset();
       } else {
         toast.error(resData.message);
       }
