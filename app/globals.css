@@ -26,21 +26,37 @@ body {
 }
 
 /*
- * Animated background. The gradient is painted once at viewport size, then
- * scaled up and panned with a transform, so the animation runs on the
- * compositor instead of repainting the screen on every frame.
+ * Animated background: a strip four viewports wide that pans sideways. Moving
+ * it with a transform keeps the animation on the compositor, where animating
+ * background-position would repaint the screen on every frame.
+ *
+ * The gradient is the middle band of a "to bottom right" gradient drawn on a
+ * box four viewports wide and tall, which is what the angle and the stops
+ * beyond 0% and 100% reproduce.
  */
 @keyframes backgroundWave {
   0%, 100% {
-    transform: translateX(150%) scale(4);
+    transform: translateX(0);
   }
   50% {
-    transform: translateX(-150%) scale(4);
+    transform: translateX(-75%);
   }
 }
 
 .animate-backgroundWave {
-  transform: translateX(150%) scale(4);
+  width: 400%;
+  background: linear-gradient(
+    to bottom right,
+    var(--color-gray-900),
+    var(--color-gray-800),
+    var(--color-gray-900)
+  );
+  background: linear-gradient(
+    calc(180deg - atan2(100vh, 100vw)),
+    var(--color-gray-900) -30%,
+    var(--color-gray-800) 50%,
+    var(--color-gray-900) 130%
+  );
   will-change: transform;
   animation: backgroundWave 20s ease infinite;
 }

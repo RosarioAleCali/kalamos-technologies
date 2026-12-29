@@ -93,7 +93,7 @@ export default function RootLayout({
         <div className="relative min-h-screen w-full overflow-x-hidden bg-transparent text-black dark:text-white">
           {/* Animated background */}
           <div className="fixed inset-0 -z-10 overflow-hidden bg-gray-900" aria-hidden="true">
-            <div className="absolute inset-0 bg-linear-to-br from-gray-900 via-gray-800 to-gray-900 animate-backgroundWave" />
+            <div className="absolute inset-y-0 left-0 animate-backgroundWave" />
           </div>
 
           <Navbar />
