@@ -42,7 +42,7 @@ const NewsletterSection = () => {
         toast.warning(resData.message);
         reset();
       } else {
-        toast.error(resData.message);
+        toast.error(resData.error ?? resData.message ?? 'Ops, something went wrong!');
       }
     } catch (error) {
       console.error(error);

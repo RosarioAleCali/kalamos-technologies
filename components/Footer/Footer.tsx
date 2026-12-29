@@ -55,7 +55,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row gap-6 justify-between w-full">
           {/* Column 1 */}
           <div className="flex-1 space-y-4 md:mr-16">
-            <h1 className="text-2xl font-semibold">Kalamos Technologies</h1>
+            <p className="text-2xl font-semibold">Kalamos Technologies</p>
             <p className="text-sm text-gray-400">
               Kalamos Technologies isn’t just a consulting firm — we design, build,
               and launch digital products of our own. Our mission is to empower others

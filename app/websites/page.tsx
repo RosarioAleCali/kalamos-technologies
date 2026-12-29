@@ -1,55 +1,30 @@
-import Head from "next/head";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PageLayout from "@/components/Shared/PageLayout";
 import SectionHeading from "@/components/Shared/SectionHeading";
 import InfoBlock from "@/components/Shared/InfoBlock";
 import WorkShowcase from "@/components/Shared/WorkShowcase";
 
+export const metadata: Metadata = pageMetadata({
+  title: "Websites",
+  description:
+    "Custom websites designed and built for performance, accessibility, and visual impact. Explore web projects by Kalamos Technologies.",
+  path: "/websites",
+  keywords: [
+    "Kalamos Technologies",
+    "website design",
+    "custom web development",
+    "Next.js",
+    "TailwindCSS",
+    "Toronto tech agency",
+  ],
+  twitterDescription:
+    "Explore websites crafted by Kalamos Technologies — fast, accessible, and beautifully designed.",
+});
+
 export default function WebsitesPage() {
   return (
     <>
-      <Head>
-        {/* Standard meta */}
-        <title>Kalamos Technologies | Websites</title>
-        <meta
-          name="description"
-          content="Custom websites designed and built for performance, accessibility, and visual impact. Explore web projects by Kalamos Technologies."
-        />
-        <meta
-          name="keywords"
-          content="Kalamos Technologies, website design, custom web development, Next.js, TailwindCSS, Toronto tech agency"
-        />
-        <meta name="author" content="Kalamos Technologies" />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="Kalamos Technologies | Websites" />
-        <meta
-          property="og:description"
-          content="Custom websites designed and built for performance, accessibility, and visual impact. Explore web projects by Kalamos Technologies."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://kalamos.tech/websites" />
-        <meta
-          property="og:image"
-          content="https://kalamos.tech/images/og-image.jpg"
-        />
-        <meta property="og:site_name" content="Kalamos Technologies" />
-
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Kalamos Technologies | Websites" />
-        <meta
-          name="twitter:description"
-          content="Explore websites crafted by Kalamos Technologies — fast, accessible, and beautifully designed."
-        />
-        <meta
-          name="twitter:image"
-          content="https://kalamos.tech/images/og-image.jpg"
-        />
-
-        {/* Canonical */}
-        <link rel="canonical" href="https://kalamos.tech/websites" />
-      </Head>
-
       <PageLayout>
         <SectionHeading
           title="Websites"

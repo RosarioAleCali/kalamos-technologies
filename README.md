@@ -9,7 +9,7 @@ The official website of [Kalamos Technologies](https://kalamos.tech) — a Toron
 - **Forms:** [React Hook Form](https://react-hook-form.com) with [react-toastify](https://fkhadra.github.io/react-toastify/) notifications
 - **Email:** [Nodemailer](https://nodemailer.com) (contact form) and a Google Apps Script endpoint (newsletter signups)
 - **Spam protection:** Google reCAPTCHA v3, verified server-side on every submission
-- **SEO & Analytics:** [next-sitemap](https://github.com/iamvishnusankar/next-sitemap), Open Graph metadata, [Vercel Analytics](https://vercel.com/analytics)
+- **SEO & Analytics:** generated `sitemap.xml` and `robots.txt`, Open Graph metadata, [Vercel Analytics](https://vercel.com/analytics)
 
 ## Getting Started
 
@@ -40,9 +40,10 @@ The site renders without these, but the contact and newsletter forms only work w
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the development server |
-| `npm run build` | Production build (also regenerates the sitemap) |
+| `npm run build` | Production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Lint with ESLint |
+| `npm run typecheck` | Type-check with TypeScript |
 
 ## Project Structure
 
@@ -51,8 +52,8 @@ app/            Routes (home, consulting, websites, about, legal pages)
 app/api/        API routes: contact form and newsletter subscription
 components/     UI components (Navbar, HeroSection, Footer, shared blocks)
 hooks/          Custom hooks (reCAPTCHA, click-outside)
-lib/            Server utilities (reCAPTCHA token verification)
-public/         Static assets, generated sitemaps, robots.txt
+lib/            Shared utilities (page metadata, reCAPTCHA token verification)
+public/         Static assets
 ```
 
 ## Deployment

@@ -43,7 +43,7 @@ const Navbar = () => {
           {routes.map((route) => (
             <Link
               key={route}
-              href={route}
+              href={`/${route}`}
               className="hover:text-primary-brand transition-all capitalize"
             >
               {route}
@@ -68,7 +68,7 @@ const Navbar = () => {
           {routes.map((route) => (
             <Link
               key={route}
-              href={route}
+              href={`/${route}`}
               className="block hover:text-primary-brand transition-all capitalize text-center"
             >
               {route}
