@@ -1,16 +1,33 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { verifyRecaptchaToken } from '@/lib/verifyRecaptcha';
+import {
+  MAX_MESSAGE_LENGTH,
+  MAX_NAME_LENGTH,
+  readEmail,
+  readJsonObject,
+  readString,
+} from '@/lib/validation';
 
 export async function POST(req: NextRequest) {
-  const { name, email, message, recaptchaToken } = await req.json();
-
-  // Validate form data
-  if (!name || !email || !message) {
-    return NextResponse.json({ error: 'All fields are required' }, { status: 400 });
+  const body = await readJsonObject(req);
+  if (!body) {
+    return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
 
-  const recaptcha = await verifyRecaptchaToken(recaptchaToken, 'contact_form_submit');
+  // Validate form data
+  const name = readString(body.name, MAX_NAME_LENGTH);
+  const email = readEmail(body.email);
+  const message = readString(body.message, MAX_MESSAGE_LENGTH);
+
+  if (!name || !email || !message || /[\r\n]/.test(name)) {
+    return NextResponse.json(
+      { error: 'A name, a valid email address and a message are required' },
+      { status: 400 }
+    );
+  }
+
+  const recaptcha = await verifyRecaptchaToken(body.recaptchaToken, 'contact_form_submit');
   if (!recaptcha.success) {
     return NextResponse.json({ error: recaptcha.error }, { status: 403 });
   }
@@ -25,19 +42,14 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // Prepare the email
-    const mailOptions = {
+    // Send the email
+    await transporter.sendMail({
       from: process.env.EMAIL_USER,
       to: process.env.CONTACT_EMAIL,
+      replyTo: { name, address: email },
       subject: 'You got mail from Kalamos.tech',
-      text: `
-        Name: ${name}
-        Email: ${email}
-        Message: ${message}`,
-    };
-
-    // Send the email
-    await transporter.sendMail(mailOptions);
+      text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
+    });
 
     // Respond with success
     return NextResponse.json({ message: 'Your message has been sent successfully!' }, { status: 200 });
