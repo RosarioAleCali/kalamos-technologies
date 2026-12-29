@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Script from 'next/script';
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/metadata";
@@ -15,11 +14,6 @@ import { ToastContainer } from "react-toastify";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -93,23 +87,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!;
-
   return (
     <html lang="en">
-      <head>
-        {/* Load reCAPTCHA v3 */}
-        <Script
-          src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
-          strategy="afterInteractive"
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} antialiased`}>
         <div className="relative min-h-screen w-full overflow-x-hidden bg-transparent text-black dark:text-white">
           {/* Animated background */}
-          <div className="fixed top-0 left-0 w-full h-full -z-10 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 animate-backgroundWave" />
+          <div className="fixed inset-0 -z-10 overflow-hidden bg-gray-900" aria-hidden="true">
+            <div className="absolute inset-0 bg-linear-to-br from-gray-900 via-gray-800 to-gray-900 animate-backgroundWave" />
+          </div>
 
           <Navbar />
 

@@ -1,7 +1,4 @@
-"use client"
-
-import { motion } from 'motion/react';
-import { useInView } from 'react-intersection-observer';
+import Reveal from '@/components/Shared/Reveal';
 
 interface WorkItem {
   title: string;
@@ -11,15 +8,12 @@ interface WorkItem {
 }
 
 function AnimatedWorkCard({ item, index }: { item: WorkItem; index: number }) {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-
   return (
-    <motion.div
-      ref={ref}
+    <Reveal
       className="p-6 border rounded-2xl shadow-sm bg-white dark:bg-gray-800"
-      initial={{ opacity: 0, y: 10 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.2 }}
+      y={10}
+      duration={0.4}
+      delay={index * 0.2}
     >
       <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{item.title}</h3>
       <p className="text-gray-600 dark:text-white mt-2">{item.description}</p>
@@ -37,7 +31,7 @@ function AnimatedWorkCard({ item, index }: { item: WorkItem; index: number }) {
           View Project ↗
         </a>
       )}
-    </motion.div>
+    </Reveal>
   );
 }
 
