@@ -21,8 +21,13 @@
   }
 }
 
+/*
+ * The page is dark in both colour schemes. The body carries the same colour
+ * as the fixed background layer: iOS Safari shows the body behind its toolbar
+ * and when the page is pulled past its ends, where that layer does not reach.
+ */
 body {
-  background: var(--background);
+  background: var(--color-gray-900);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
@@ -69,6 +74,7 @@ body {
  * runs. The Reveal component adds data-reveal to elements that start below
  * the fold, to hold them back until they are scrolled into view.
  * Tune with --reveal-y, --reveal-scale, --reveal-duration and --reveal-delay.
+ * --reveal-load-delay adds to the delay of the load animation only.
  */
 @keyframes reveal-in {
   from {
@@ -79,7 +85,8 @@ body {
 }
 
 .reveal {
-  animation: reveal-in var(--reveal-duration, 0.6s) ease-out var(--reveal-delay, 0s) backwards;
+  animation: reveal-in var(--reveal-duration, 0.6s) ease-out
+    calc(var(--reveal-delay, 0s) + var(--reveal-load-delay, 0s)) backwards;
 }
 
 .reveal[data-reveal="pending"] {

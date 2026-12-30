@@ -23,7 +23,7 @@ export default function Footer() {
             {/* Column 2 - Smaller width */}
             <div className="w-50 space-y-2">
               <h2 className="text-lg font-medium mb-2">Explore</h2>
-              <nav className="flex flex-col gap-2 text-sm">
+              <nav className="flex flex-row justify-center gap-6 md:flex-col md:gap-2 text-sm">
                 {NAV_LINKS.map(({ href, label }) => (
                   <Link
                     key={href}

@@ -5,6 +5,7 @@ import SectionHeading from "@/components/Shared/SectionHeading";
 import InfoBlock from "@/components/Shared/InfoBlock";
 import WorkShowcase from "@/components/Shared/WorkShowcase";
 import TalkCta from "@/components/Shared/TalkCta";
+import Reveal from "@/components/Shared/Reveal";
 
 export const metadata: Metadata = pageMetadata({
   title: "Work",
@@ -39,13 +40,16 @@ export default function WorkPage() {
       <InfoBlock text="Before building our own products, we worked as contract engineers inside established product teams and built websites for small businesses. This is some of that work." />
 
       <section className="mb-12">
-        <h2 className={sectionHeading}>Contract engineering</h2>
-        <p className={sectionIntro}>
-          Long-term contracts, working as part of each company&apos;s own
-          engineering team.
-        </p>
+        <Reveal y={10} duration={0.4} loadDelay={0.3}>
+          <h2 className={sectionHeading}>Contract engineering</h2>
+          <p className={sectionIntro}>
+            Long-term contracts, working as part of each company&apos;s own
+            engineering team.
+          </p>
+        </Reveal>
         <WorkShowcase
           headingTag="h3"
+          loadDelay={0.4}
           items={[
             {
               title: "Onclusive",
@@ -81,12 +85,15 @@ export default function WorkPage() {
       </section>
 
       <section>
-        <h2 className={sectionHeading}>Websites</h2>
-        <p className={sectionIntro}>
-          Sites we designed and built for small businesses.
-        </p>
+        <Reveal y={10} duration={0.4} loadDelay={0.55}>
+          <h2 className={sectionHeading}>Websites</h2>
+          <p className={sectionIntro}>
+            Sites we designed and built for small businesses.
+          </p>
+        </Reveal>
         <WorkShowcase
           headingTag="h3"
+          loadDelay={0.65}
           items={[
             {
               title: "Dr. Angelo Teresi",
@@ -106,7 +113,7 @@ export default function WorkPage() {
         />
       </section>
 
-      <TalkCta />
+      <TalkCta loadDelay={0.8} />
     </PageLayout>
   );
 }

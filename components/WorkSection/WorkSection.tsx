@@ -14,7 +14,7 @@ export default function WorkSection() {
     <Reveal
       as="section"
       className="w-full max-w-6xl mx-auto px-6 pt-8 pb-20"
-      delay={0.2}
+      loadDelay={1.15}
       amount={0.2}
     >
       <div className="grid md:grid-cols-2 gap-10 items-center px-2 md:px-12">

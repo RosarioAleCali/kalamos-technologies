@@ -70,7 +70,7 @@ function OpenSpooldLink() {
       rel="noopener noreferrer"
       className={primaryButton}
     >
-      Open Spoold on the web ↗
+      Open Spoold on the web ↗&#xFE0E;
     </a>
   );
 }
@@ -81,7 +81,7 @@ export default function SpooldPage() {
       {/* Hero */}
       <section className="reveal flex flex-col items-center text-center">
         <Image
-          src="/images/spoold/icon.png"
+          src="/images/spoold/icon.webp"
           alt=""
           width={96}
           height={96}
@@ -111,7 +111,7 @@ export default function SpooldPage() {
                   rel="noopener noreferrer"
                   className="inline-block px-4 py-2 rounded-md border border-gray-500 text-sm font-medium text-white hover:border-white transition"
                 >
-                  {store.action} ↗
+                  {store.action} ↗&#xFE0E;
                 </a>
               ) : (
                 <span className="inline-block px-4 py-2 rounded-md border border-gray-600 text-sm text-gray-300">
@@ -124,15 +124,12 @@ export default function SpooldPage() {
       </section>
 
       {/* Screenshots */}
-      <Reveal as="section" className="mt-16" delay={0.2}>
+      <Reveal as="section" className="mt-16" loadDelay={0.2}>
         <h2 className="sr-only">Screenshots</h2>
         <ul className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
           {SPOOLD_SCREENSHOTS.map((shot) => (
             <li key={shot.src}>
-              <PhoneScreenshot
-                {...shot}
-                sizes="(min-width: 896px) 206px, (min-width: 768px) 22vw, 45vw"
-              />
+              <PhoneScreenshot {...shot} />
             </li>
           ))}
         </ul>

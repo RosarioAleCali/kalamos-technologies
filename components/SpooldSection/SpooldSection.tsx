@@ -13,7 +13,7 @@ export default function SpooldSection() {
     <Reveal
       as="section"
       className="w-full max-w-6xl mx-auto px-6 py-8"
-      delay={0.2}
+      loadDelay={1}
       amount={0.2}
     >
       <div className="grid md:grid-cols-2 gap-10 items-center rounded-3xl border border-gray-700 bg-gray-800 p-8 md:p-12">
@@ -40,7 +40,6 @@ export default function SpooldSection() {
             <PhoneScreenshot
               key={shot.src}
               {...shot}
-              sizes="(min-width: 768px) 160px, 28vw"
               className={`w-1/3 max-w-40 self-start ${PHONE_OFFSETS[index]}`}
             />
           ))}

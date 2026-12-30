@@ -58,22 +58,22 @@ export const SPOOLD_AVAILABILITY =
 
 export const SPOOLD_SCREENSHOTS = [
   {
-    src: '/images/spoold/movie.png',
+    src: '/images/spoold/movie.webp',
     alt: 'A movie page in Spoold, with buttons to log it, add it to a collection, a watchlist or a list',
   },
   {
-    src: '/images/spoold/collection.png',
+    src: '/images/spoold/collection.webp',
     alt: 'A collection in Spoold, listing movies owned on DVD and Blu-ray',
   },
   {
-    src: '/images/spoold/feed.png',
+    src: '/images/spoold/feed.webp',
     alt: 'The Spoold feed, showing a list and reviews from people the user follows',
   },
   {
-    src: '/images/spoold/tv-show.png',
+    src: '/images/spoold/tv-show.webp',
     alt: 'A TV show page in Spoold, with its rating, trailer and seasons',
   },
 ] as const;
 
-export const SCREENSHOT_WIDTH = 644;
-export const SCREENSHOT_HEIGHT = 1400;
+export const SCREENSHOT_WIDTH = 600;
+export const SCREENSHOT_HEIGHT = 1304;

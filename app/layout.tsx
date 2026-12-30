@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 
@@ -80,6 +80,11 @@ export const metadata: Metadata = {
   creator: "Kalamos Technologies Inc.",
 };
 
+// The colour of the page background (gray-900), for the browser's own UI.
+export const viewport: Viewport = {
+  themeColor: "#101828",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -89,8 +94,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} antialiased`}>
         <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-transparent text-black dark:text-white">
-          {/* Animated background */}
-          <div className="fixed inset-0 -z-10 overflow-hidden bg-gray-900" aria-hidden="true">
+          {/* Animated background, as tall as the largest viewport to reach behind mobile browser toolbars */}
+          <div className="fixed inset-x-0 top-0 h-lvh -z-10 overflow-hidden bg-gray-900" aria-hidden="true">
             <div className="absolute inset-y-0 left-0 animate-backgroundWave" />
           </div>
 

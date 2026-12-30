@@ -11,13 +11,14 @@ const primaryButton =
   'inline-block px-5 py-3 bg-primary-brand-strong text-white rounded-md hover:opacity-90 transition';
 
 /** An invitation to get in touch about new work. */
-export default function TalkCta() {
+export default function TalkCta({ loadDelay = 0 }: { loadDelay?: number }) {
   return (
     <Reveal
       as="section"
       className="mt-12 p-8 rounded-2xl border border-gray-700 bg-gray-800 text-center"
       y={10}
       duration={0.4}
+      loadDelay={loadDelay}
     >
       <h2 className="text-2xl font-semibold text-white">Have a project in mind?</h2>
       <p className="text-stone-50 mt-3 max-w-xl mx-auto">
@@ -34,7 +35,7 @@ export default function TalkCta() {
               rel="noopener noreferrer"
               className={primaryButton}
             >
-              Book a call ↗
+              Book a call ↗&#xFE0E;
             </a>
             <a href="#contact" className="text-primary-brand hover:underline">
               or send a message

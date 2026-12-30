@@ -41,8 +41,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Images are sized and compressed ahead of time and served as static files,
+  // so the site does not depend on the host's image optimization service.
   images: {
-    formats: ["image/avif", "image/webp"],
+    unoptimized: true,
   },
   // The two pages that /work replaced.
   async redirects() {
