@@ -14,7 +14,7 @@ type PageMetadataInput = {
   /** Short page name; the root layout's title template adds the site name. */
   title: string;
   description: string;
-  /** Path from the site root, e.g. "/consulting". */
+  /** Path from the site root, e.g. "/work". */
   path: string;
   keywords?: string[];
   ogDescription?: string;

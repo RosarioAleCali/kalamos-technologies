@@ -7,7 +7,6 @@ import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/metadata";
 import { Analytics } from "@vercel/analytics/next";
 
 import Navbar from "@/components/Navbar/Navbar";
-import NewsletterSection from "@/components/NewsletterSection/NewsletterSection";
 import Footer from "@/components/Footer/Footer";
 
 import { ToastContainer } from "react-toastify";
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
     template: `${SITE_NAME} | %s`,
   },
   description:
-    "Kalamos Technologies designs, builds, and launches digital products. We empower startups and enterprises through modern web development and strategic consulting.",
+    "Kalamos Technologies is a Toronto software studio that designs, builds, and launches digital products, starting with Spoold, the app for people who love movies, TV shows and physical media.",
   keywords: [
     "Kalamos Technologies",
     "Kalamos Technologies Inc.",
@@ -34,10 +33,9 @@ export const metadata: Metadata = {
     "RosarioAleCali",
     "Toronto",
     "Web Development",
-    "Tech Consulting",
+    "Spoold",
     "Next.js",
     "TailwindCSS",
-    "Digital Strategy",
     "React",
     "NextJS",
     "React Native",
@@ -45,14 +43,14 @@ export const metadata: Metadata = {
     "EmberJS",
     "software development",
     "software engineering",
-    "movie database",
+    "movie diary",
     "watchlist tracking",
-    "collection management",
+    "physical media collection",
   ],
   openGraph: {
     title: "Kalamos Technologies",
     description:
-      "Empowering innovation through digital consulting and product development.",
+      "A Toronto software studio building digital products, starting with Spoold.",
     url: "/",
     siteName: SITE_NAME,
     images: [OG_IMAGE],
@@ -63,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kalamos Technologies",
     description:
-      "Empowering innovation through digital consulting and product development.",
+      "A Toronto software studio building digital products, starting with Spoold.",
     images: [OG_IMAGE.url],
   },
   robots: {
@@ -90,7 +88,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} antialiased`}>
-        <div className="relative min-h-screen w-full overflow-x-hidden bg-transparent text-black dark:text-white">
+        <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-transparent text-black dark:text-white">
           {/* Animated background */}
           <div className="fixed inset-0 -z-10 overflow-hidden bg-gray-900" aria-hidden="true">
             <div className="absolute inset-y-0 left-0 animate-backgroundWave" />
@@ -98,9 +96,8 @@ export default function RootLayout({
 
           <Navbar />
 
-          <main className="relative z-10">{children}</main>
+          <main className="relative z-10 flex-1">{children}</main>
 
-          <NewsletterSection />
           <Footer />
         </div>
         <ToastContainer />

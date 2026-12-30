@@ -4,8 +4,7 @@ import { useRef, useState, type CSSProperties } from 'react';
 import Image from "next/image";
 import Link from 'next/link';
 import { useClickOutside } from '@/hooks/useClickOutside';
-
-const routes = ['consulting', 'websites', 'about'];
+import { NAV_LINKS } from '@/lib/navigation';
 
 const MenuIcon = ({ open }: { open: boolean }) => (
   <svg
@@ -59,13 +58,13 @@ const Navbar = () => {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex space-x-6 items-center">
-          {routes.map((route) => (
+          {NAV_LINKS.map(({ href, label }) => (
             <Link
-              key={route}
-              href={`/${route}`}
-              className="hover:text-primary-brand transition-all capitalize"
+              key={href}
+              href={href}
+              className="hover:text-primary-brand transition-all"
             >
-              {route}
+              {label}
             </Link>
           ))}
         </div>
@@ -92,14 +91,14 @@ const Navbar = () => {
             { '--reveal-y': '-32px', '--reveal-duration': '1s' } as CSSProperties
           }
         >
-          {routes.map((route) => (
+          {NAV_LINKS.map(({ href, label }) => (
             <Link
-              key={route}
-              href={`/${route}`}
+              key={href}
+              href={href}
               onClick={closeMobileMenu}
-              className="block hover:text-primary-brand transition-all capitalize text-center"
+              className="block hover:text-primary-brand transition-all text-center"
             >
-              {route}
+              {label}
             </Link>
           ))}
         </div>

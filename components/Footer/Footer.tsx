@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import ContactForm from '@/components/Footer/ContactForm';
 import CurrentYear from '@/components/Shared/CurrentYear';
-
-const links = ['consulting', 'websites', 'about'];
+import { NAV_LINKS } from '@/lib/navigation';
 
 export default function Footer() {
   return (
@@ -13,9 +12,9 @@ export default function Footer() {
           <div className="flex-1 space-y-4 md:mr-16">
             <p className="text-2xl font-semibold">Kalamos Technologies</p>
             <p className="text-sm text-gray-400">
-              Kalamos Technologies isn’t just a consulting firm — we design, build,
-              and launch digital products of our own. Our mission is to empower others
-              while innovating ourselves.
+              Kalamos Technologies is a Toronto software studio. We design, build,
+              and launch digital products of our own, starting with Spoold, and take
+              on the occasional project for others.
             </p>
           </div>
 
@@ -25,20 +24,20 @@ export default function Footer() {
             <div className="w-50 space-y-2">
               <h2 className="text-lg font-medium mb-2">Explore</h2>
               <nav className="flex flex-col gap-2 text-sm">
-                {links.map((link) => (
+                {NAV_LINKS.map(({ href, label }) => (
                   <Link
-                    key={link}
-                    href={`/${link}`}
-                    className="capitalize hover:underline hover:text-primary-brand transition-all"
+                    key={href}
+                    href={href}
+                    className="hover:underline hover:text-primary-brand transition-all"
                   >
-                    {link}
+                    {label}
                   </Link>
                 ))}
               </nav>
             </div>
 
             {/* Column 3 - Contact Form */}
-            <div className="space-y-4">
+            <div id="contact" className="space-y-4 scroll-mt-24">
               <h2 className="text-lg font-medium mb-2">Get in Touch</h2>
               <ContactForm />
             </div>
