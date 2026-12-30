@@ -61,11 +61,11 @@ const NewsletterForm = () => {
         {...register('email', { required: 'Email is required', pattern: { value: /^\S+@\S+$/i, message: 'Invalid email address' } })}
         className="px-4 py-3 rounded-md w-full sm:w-auto text-white dark:bg-gray-700 border border-gray-400 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
-      {errors.email && <p className="text-red-600 text-sm">{errors.email.message}</p>}
+      {errors.email && <p className="text-red-400 text-sm">{errors.email.message}</p>}
       <button
         type="submit"
         disabled={isSubmitting}
-        className="flex gap-2 px-5 py-3 bg-primary-brand text-white rounded-md hover:bg-blue-700 transition-colors"
+        className="flex gap-2 px-5 py-3 bg-primary-brand-strong text-white rounded-md hover:bg-blue-700 transition-colors"
       >
         {isSubmitting && (
           <svg

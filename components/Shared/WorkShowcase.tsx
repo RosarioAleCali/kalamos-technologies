@@ -15,7 +15,7 @@ function AnimatedWorkCard({ item, index }: { item: WorkItem; index: number }) {
       duration={0.4}
       delay={index * 0.2}
     >
-      <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{item.title}</h3>
+      <h2 className="text-xl font-semibold text-gray-900 dark:text-white">{item.title}</h2>
       <p className="text-gray-600 dark:text-white mt-2">{item.description}</p>
       {item.tags && (
         <div className="flex flex-wrap gap-2 mt-3">

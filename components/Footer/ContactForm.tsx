@@ -57,7 +57,7 @@ export default function ContactForm() {
         {...register('name', { required: 'Name is required' })}
         className="px-3 py-2 bg-gray-800 border border-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-primary-brand"
       />
-      {errors.name && <p className="text-red-600 text-sm">{errors.name.message}</p>}
+      {errors.name && <p className="text-red-400 text-sm">{errors.name.message}</p>}
       <input
         type="email"
         placeholder="Email"
@@ -66,7 +66,7 @@ export default function ContactForm() {
         {...register('email', { required: 'Email is required', pattern: { value: /^\S+@\S+$/i, message: 'Invalid email address' } })}
         className="px-3 py-2 bg-gray-800 border border-gray-700 rounded focus:outline-none focus:ring-2 focus:ring-primary-brand"
       />
-      {errors.email && <p className="text-red-600 text-sm">{errors.email.message}</p>}
+      {errors.email && <p className="text-red-400 text-sm">{errors.email.message}</p>}
       <textarea
         placeholder="Message"
         aria-label="Message"
@@ -74,11 +74,11 @@ export default function ContactForm() {
         {...register('message', { required: 'Message is required' })}
         className="px-3 py-2 bg-gray-800 border border-gray-700 rounded resize-none focus:outline-none focus:ring-2 focus:ring-primary-brand"
       />
-      {errors.message && <p className="text-red-600 text-sm">{errors.message.message}</p>}
+      {errors.message && <p className="text-red-400 text-sm">{errors.message.message}</p>}
       <button
         type="submit"
         disabled={isSubmitting}
-        className="self-end bg-primary-brand text-white px-4 py-2 rounded hover:opacity-90 transition"
+        className="self-end bg-primary-brand-strong text-white px-4 py-2 rounded hover:opacity-90 transition"
       >
         {isSubmitting ? 'Sending...' : 'Send'}
       </button>

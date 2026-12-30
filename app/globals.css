@@ -9,6 +9,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary-brand: #3499CC;
+  /* Darker brand blue for backgrounds behind white text (4.8:1 contrast). */
+  --color-primary-brand-strong: #2479A6;
   --font-sans: var(--font-geist-sans);
 }
 
