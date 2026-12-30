@@ -1,58 +1,33 @@
-import Head from "next/head";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import PageLayout from "@/components/Shared/PageLayout";
 import SectionHeading from "@/components/Shared/SectionHeading";
 import InfoBlock from "@/components/Shared/InfoBlock";
 import WorkShowcase from "@/components/Shared/WorkShowcase";
 
+export const metadata: Metadata = pageMetadata({
+  title: "Consulting",
+  description:
+    "Technical consulting for scalable, modern web solutions. Partner with Kalamos Technologies to build software that delivers real business results.",
+  path: "/consulting",
+  keywords: [
+    "technical consulting",
+    "software architecture",
+    "codebase modernization",
+    "Kalamos Technologies",
+    "frontend backend consulting",
+    "Vue.js",
+    "React",
+    "microservices",
+  ],
+  twitterDescription:
+    "Expert consulting in modern web development. From frontend rebuilds to backend microservices, Kalamos Technologies helps your software scale.",
+  twitterCreator: "@kalamos_tech",
+});
+
 export default function ConsultingPage() {
   return (
     <>
-      <Head>
-        {/* Standard meta */}
-        <title>Kalamos Technologies | Consulting</title>
-        <meta
-          name="description"
-          content="Technical consulting for scalable, modern web solutions. Partner with Kalamos Technologies to build software that delivers real business results."
-        />
-        <meta
-          name="keywords"
-          content="technical consulting, software architecture, codebase modernization, Kalamos Technologies, frontend backend consulting, Vue.js, React, microservices"
-        />
-        <meta name="author" content="Kalamos Technologies" />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="Kalamos Technologies | Consulting" />
-        <meta
-          property="og:description"
-          content="Technical consulting for scalable, modern web solutions. Partner with Kalamos Technologies to build software that delivers real business results."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://kalamos.tech/consulting" />
-        <meta
-          property="og:image"
-          content="https://kalamos.tech/images/og-image.jpg"
-        />
-
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="Kalamos Technologies | Consulting"
-        />
-        <meta
-          name="twitter:description"
-          content="Expert consulting in modern web development. From frontend rebuilds to backend microservices, Kalamos Technologies helps your software scale."
-        />
-        <meta
-          name="twitter:image"
-          content="https://kalamos.tech/images/og-image.jpg"
-        />
-        <meta name="twitter:creator" content="@kalamos_tech" />
-
-        {/* Canonical */}
-        <link rel="canonical" href="https://kalamos.tech/consulting" />
-      </Head>
-
       <PageLayout>
         <SectionHeading
           title="Consulting"

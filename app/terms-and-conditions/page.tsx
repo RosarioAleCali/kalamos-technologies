@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Terms and Conditions",
+  description:
+    "The terms and conditions that govern the use of the Kalamos Technologies website.",
+  path: "/terms-and-conditions",
+});
+
 export default function TermsAndConditions() {
   return (
     <div className="mt-20 px-6 py-12 max-w-3xl mx-auto bg-white text-gray-800 leading-relaxed">

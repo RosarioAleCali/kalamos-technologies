@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Script from 'next/script';
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
+
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/metadata";
 
 import { Analytics } from "@vercel/analytics/next";
 
@@ -16,18 +17,13 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Kalamos Technologies",
+  title: {
+    default: SITE_NAME,
+    template: `${SITE_NAME} | %s`,
+  },
   description:
     "Kalamos Technologies designs, builds, and launches digital products. We empower startups and enterprises through modern web development and strategic consulting.",
-  icons: {
-    icon: "https://www.kalamos.tech/favicon.ico",
-  },
   keywords: [
     "Kalamos Technologies",
     "Kalamos Technologies Inc.",
@@ -57,16 +53,9 @@ export const metadata: Metadata = {
     title: "Kalamos Technologies",
     description:
       "Empowering innovation through digital consulting and product development.",
-    url: "https://kalamos.tech",
-    siteName: "Kalamos Technologies",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Kalamos Technologies",
-      },
-    ],
+    url: "/",
+    siteName: SITE_NAME,
+    images: [OG_IMAGE],
     locale: "en_CA",
     type: "website",
   },
@@ -75,7 +64,7 @@ export const metadata: Metadata = {
     title: "Kalamos Technologies",
     description:
       "Empowering innovation through digital consulting and product development.",
-    images: ["/og-image.png"],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -88,7 +77,7 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  metadataBase: new URL("https://kalamos.tech"),
+  metadataBase: new URL(SITE_URL),
   authors: [{ name: "Kalamos Technologies Inc." }],
   creator: "Kalamos Technologies Inc.",
 };
@@ -98,23 +87,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!;
-
   return (
     <html lang="en">
-      <head>
-        {/* Load reCAPTCHA v3 */}
-        <Script
-          src={`https://www.google.com/recaptcha/api.js?render=${SITE_KEY}`}
-          strategy="afterInteractive"
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} antialiased`}>
         <div className="relative min-h-screen w-full overflow-x-hidden bg-transparent text-black dark:text-white">
           {/* Animated background */}
-          <div className="fixed top-0 left-0 w-full h-full -z-10 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 animate-backgroundWave" />
+          <div className="fixed inset-0 -z-10 overflow-hidden bg-gray-900" aria-hidden="true">
+            <div className="absolute inset-y-0 left-0 animate-backgroundWave" />
+          </div>
 
           <Navbar />
 

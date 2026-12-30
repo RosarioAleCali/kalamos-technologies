@@ -1,20 +1,9 @@
-"use client"
-
-import { motion } from 'motion/react';
-import { useInView } from 'react-intersection-observer';
+import Reveal from '@/components/Shared/Reveal';
 
 export default function InfoBlock({ text }: { text: string }) {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-
   return (
-    <motion.div
-      ref={ref}
-      className="mb-10 text-lg text-stone-50 leading-relaxed"
-      initial={{ opacity: 0 }}
-      animate={inView ? { opacity: 1 } : {}}
-      transition={{ delay: 0.3, duration: 0.6 }}
-    >
+    <Reveal className="mb-10 text-lg text-stone-50 leading-relaxed" y={0} delay={0.3}>
       {text}
-    </motion.div>
+    </Reveal>
   );
 }

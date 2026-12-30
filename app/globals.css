@@ -9,8 +9,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary-brand: #3499CC;
+  /* Darker brand blue for backgrounds behind white text (4.8:1 contrast). */
+  --color-primary-brand-strong: #2479A6;
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,19 +24,98 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+/*
+ * Animated background: a strip four viewports wide that pans sideways. Moving
+ * it with a transform keeps the animation on the compositor, where animating
+ * background-position would repaint the screen on every frame.
+ *
+ * The gradient is the middle band of a "to bottom right" gradient drawn on a
+ * box four viewports wide and tall, which is what the angle and the stops
+ * beyond 0% and 100% reproduce.
+ */
 @keyframes backgroundWave {
   0%, 100% {
-    background-position: 0% 50%;
+    transform: translateX(0);
   }
   50% {
-    background-position: 100% 50%;
+    transform: translateX(-75%);
   }
 }
 
 .animate-backgroundWave {
-  background-size: 400% 400%;
+  width: 400%;
+  background: linear-gradient(
+    to bottom right,
+    var(--color-gray-900),
+    var(--color-gray-800),
+    var(--color-gray-900)
+  );
+  background: linear-gradient(
+    calc(180deg - atan2(100vh, 100vw)),
+    var(--color-gray-900) -30%,
+    var(--color-gray-800) 50%,
+    var(--color-gray-900) 130%
+  );
+  will-change: transform;
   animation: backgroundWave 20s ease infinite;
+}
+
+/*
+ * Entrance animation. An element with .reveal fades in when it is first
+ * rendered, with no JavaScript, and is fully visible if the animation never
+ * runs. The Reveal component adds data-reveal to elements that start below
+ * the fold, to hold them back until they are scrolled into view.
+ * Tune with --reveal-y, --reveal-scale, --reveal-duration and --reveal-delay.
+ */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--reveal-y, 40px);
+    scale: var(--reveal-scale, 1);
+  }
+}
+
+.reveal {
+  animation: reveal-in var(--reveal-duration, 0.6s) ease-out var(--reveal-delay, 0s) backwards;
+}
+
+.reveal[data-reveal="pending"] {
+  animation: none;
+  opacity: 0;
+  translate: 0 var(--reveal-y, 40px);
+}
+
+.reveal[data-reveal="shown"] {
+  animation: none;
+  transition:
+    opacity var(--reveal-duration, 0.6s) ease-out var(--reveal-delay, 0s),
+    translate var(--reveal-duration, 0.6s) ease-out var(--reveal-delay, 0s);
+}
+
+/* Typing effect: each character appears after its own delay. */
+@keyframes type-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.typed > span {
+  animation: type-in 1ms linear backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-backgroundWave,
+  .reveal,
+  .typed > span {
+    animation: none;
+  }
+
+  .reveal[data-reveal] {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
 }
