@@ -4,10 +4,24 @@ interface WorkItem {
   title: string;
   description: string;
   link?: string;
+  /** Text of the link. */
+  linkLabel?: string;
+  /** A short remark shown under the description, e.g. why there is no link. */
+  note?: string;
   tags?: string[];
 }
 
-function AnimatedWorkCard({ item, index }: { item: WorkItem; index: number }) {
+type HeadingTag = 'h2' | 'h3';
+
+function AnimatedWorkCard({
+  item,
+  index,
+  headingTag: Heading,
+}: {
+  item: WorkItem;
+  index: number;
+  headingTag: HeadingTag;
+}) {
   return (
     <Reveal
       className="p-6 border rounded-2xl shadow-sm bg-white dark:bg-gray-800"
@@ -15,8 +29,11 @@ function AnimatedWorkCard({ item, index }: { item: WorkItem; index: number }) {
       duration={0.4}
       delay={index * 0.2}
     >
-      <h2 className="text-xl font-semibold text-gray-900 dark:text-white">{item.title}</h2>
+      <Heading className="text-xl font-semibold text-gray-900 dark:text-white">{item.title}</Heading>
       <p className="text-gray-600 dark:text-white mt-2">{item.description}</p>
+      {item.note && (
+        <p className="text-sm text-gray-600 dark:text-gray-300 mt-2">{item.note}</p>
+      )}
       {item.tags && (
         <div className="flex flex-wrap gap-2 mt-3">
           {item.tags.map((tag, tagIdx) => (
@@ -28,18 +45,25 @@ function AnimatedWorkCard({ item, index }: { item: WorkItem; index: number }) {
       )}
       {item.link && (
         <a href={item.link} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-blue-600 dark:text-blue-400 hover:underline">
-          View Project ↗
+          {item.linkLabel ?? 'View Project'} ↗
         </a>
       )}
     </Reveal>
   );
 }
 
-export default function WorkShowcase({ items }: { items: WorkItem[] }) {
+export default function WorkShowcase({
+  items,
+  headingTag = 'h2',
+}: {
+  items: WorkItem[];
+  /** The heading level of the card titles: one below the heading they sit under. */
+  headingTag?: HeadingTag;
+}) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
       {items.map((item, idx) => (
-        <AnimatedWorkCard key={idx} item={item} index={idx} />
+        <AnimatedWorkCard key={idx} item={item} index={idx} headingTag={headingTag} />
       ))}
     </div>
   );

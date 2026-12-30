@@ -44,6 +44,13 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // The two pages that /work replaced.
+  async redirects() {
+    return [
+      { source: "/consulting", destination: "/work", permanent: true },
+      { source: "/websites", destination: "/work", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

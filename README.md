@@ -1,13 +1,13 @@
 # Kalamos Technologies
 
-The official website of [Kalamos Technologies](https://kalamos.tech) — a Toronto-based studio offering technical consulting and building fast, clean websites for small businesses.
+The official website of [Kalamos Technologies](https://kalamos.tech) — a Toronto-based software studio. The site presents [Spoold](https://spoold.app), our app for people who love movies, TV shows and physical media, and our contract and website work.
 
 ## Tech Stack
 
 - **Framework:** [Next.js 16](https://nextjs.org) (App Router, Turbopack)
 - **UI:** [React 19](https://react.dev), [Tailwind CSS 4](https://tailwindcss.com), CSS animations
 - **Forms:** [React Hook Form](https://react-hook-form.com) with [react-toastify](https://fkhadra.github.io/react-toastify/) notifications
-- **Email:** [Nodemailer](https://nodemailer.com) (contact form) and a Google Apps Script endpoint (newsletter signups)
+- **Email:** [Nodemailer](https://nodemailer.com) (contact form)
 - **Spam protection:** Google reCAPTCHA v3, loaded when a visitor first focuses a form and verified server-side on every submission
 - **SEO & Analytics:** generated `sitemap.xml` and `robots.txt`, Open Graph metadata, [Vercel Analytics](https://vercel.com/analytics)
 
@@ -31,9 +31,9 @@ Create a `.env.local` file in the project root:
 | `EMAIL_USER` | Gmail account used to send contact form emails |
 | `EMAIL_PASSWORD` | App password for the Gmail account |
 | `CONTACT_EMAIL` | Recipient address for contact form submissions |
-| `GSCRIPT_URL` | Google Apps Script endpoint that stores newsletter signups |
+| `NEXT_PUBLIC_BOOKING_URL` | Optional. An `https://` link to a booking page (e.g. Calendly); when set, the Work page shows a "Book a call" button |
 
-The site renders without these, but the contact and newsletter forms only work when they are set.
+The site renders without these, but the contact form only works when the first five are set.
 
 ### Scripts
 
@@ -48,11 +48,11 @@ The site renders without these, but the contact and newsletter forms only work w
 ## Project Structure
 
 ```
-app/            Routes (home, consulting, websites, about, legal pages)
-app/api/        API routes: contact form and newsletter subscription
+app/            Routes (home, spoold, work, about, legal pages)
+app/api/        API route: contact form
 components/     UI components (Navbar, HeroSection, Footer, shared blocks)
 hooks/          Custom hooks (click-outside)
-lib/            Shared utilities (page metadata, reCAPTCHA loading and token verification)
+lib/            Shared utilities (page metadata, navigation links, Spoold details, reCAPTCHA loading and token verification)
 public/         Static assets
 ```
 

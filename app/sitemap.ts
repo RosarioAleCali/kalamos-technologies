@@ -4,10 +4,10 @@ import { SITE_URL } from '@/lib/metadata';
 const routes = [
   '',
   '/about',
-  '/consulting',
   '/privacy-policy',
+  '/spoold',
   '/terms-and-conditions',
-  '/websites',
+  '/work',
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
