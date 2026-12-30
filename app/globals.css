@@ -69,6 +69,16 @@ body {
 }
 
 /*
+ * Fades the bottom of the animated background into the body's colour. iOS
+ * Safari does not draw fixed layers behind its bottom toolbar and shows the
+ * body there instead; without the fade, that strip reads as a bar with a hard
+ * edge that the content scrolls over.
+ */
+.background-fade {
+  background: linear-gradient(to bottom, transparent 45%, var(--color-gray-900) 80%);
+}
+
+/*
  * Entrance animation. An element with .reveal fades in when it is first
  * rendered, with no JavaScript, and is fully visible if the animation never
  * runs. The Reveal component adds data-reveal to elements that start below

@@ -94,9 +94,10 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} antialiased`}>
         <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-transparent text-black dark:text-white">
-          {/* Animated background, as tall as the largest viewport to reach behind mobile browser toolbars */}
-          <div className="fixed inset-x-0 top-0 h-lvh -z-10 overflow-hidden bg-gray-900" aria-hidden="true">
+          {/* Animated background */}
+          <div className="fixed inset-0 -z-10 overflow-hidden bg-gray-900" aria-hidden="true">
             <div className="absolute inset-y-0 left-0 animate-backgroundWave" />
+            <div className="absolute inset-0 background-fade" />
           </div>
 
           <Navbar />
